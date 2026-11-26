@@ -2,8 +2,7 @@ import sublime_plugin
 import os
 import re
 
-rex = re.compile(r'''
-(?xi)
+rex = re.compile(r'''(?xi)
 (\s | $ | ^)
 (
 	[a-z] : ( \\ | / ) |

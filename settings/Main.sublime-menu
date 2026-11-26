@@ -12,20 +12,18 @@
 		]
 	},
 	{
-		"caption": "View",
-		"mnemonic": "V",
 		"id": "view",
 		"children":
 		[
 			{
-				"caption": "Indentation",
-				"mnemonic": "I",
 				"id": "indentation",
 				"children":
 				[
 					{ "caption": "-" , "id": "view-indentation-end", },
 				]
 			},
+			{ "caption": "-", "id": "end" },
+			{ "command": "overlord_toggle_always_on_top", "checkbox": true, "id": "end" },
 		]
 	},
 	{

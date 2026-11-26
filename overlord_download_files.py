@@ -2,21 +2,16 @@
 import sublime
 import sublime_plugin
 # ------------------------------
-if sublime.version() >= '3000':
-	from sublime_overlord.lib import (st2api)
-	from urllib.request import (URLopener)
-else:
-	from lib import (st2api)
-	from urllib import (URLopener)
-# ------------------------------
 import os
+from sublime_overlord.lib import st2api
+from urllib.request import Request, urlopen
 # ----------------------------------!---------------------------------------------
-class overlord_URLopener(URLopener):
-	version = 'Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.36'
+HEADERS = {
+	'User-Agent': 'Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.36'
+}
 # ----------------------------------!---------------------------------------------
 class overlord_download_files(sublime_plugin.WindowCommand):
 	folder = None
-	opener = overlord_URLopener()
 	# ------------------------------
 	def run(self):
 		view = self.window.active_view()
@@ -34,7 +29,11 @@ class overlord_download_files(sublime_plugin.WindowCommand):
 					_, file_name = os.path.split(link)
 					file_name = file_name.replace('=', '').replace('?', '')
 					file_name = "%i-%s" % (i+1, file_name)
-					self.opener.retrieve(link, os.path.join(self.folder, file_name))
+
+					req = Request(link, headers=HEADERS)
+					target_path = os.path.join(self.folder, file_name)
+					with urlopen(req) as response, open(target_path, 'wb') as out_file:
+						out_file.write(response.read())
 				except Exception as e:
 					is_error = True
 					print("> error: '%s'" % e)

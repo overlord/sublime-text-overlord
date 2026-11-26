@@ -14,5 +14,6 @@
 	{ "caption": "OVR: Diff",                            "command": "overlord_diff", "args": { "tool": "TortoiseSVN" } },
 	{ "caption": "OVR: Convert To camelCase",            "command": "overlord_to_camel_case" },
 	{ "caption": "OVR: Sum Timespan",                    "command": "overlord_sum_timespan", "args": { "rxpattern": "(?xi) \\[ (\\d{2} : \\d{2} : \\d{2} \\. \\d{2}\\d*) \\]", "format": "%H:%M:%S.%f", "max_length": 15 } },
-	{ "caption": "OVR: Toggle ReadOnly",                 "command": "overlord_file_attribute_manager", "args": { "mode": "toggle", "attribute": "writable" } }
+	{ "caption": "OVR: Toggle ReadOnly",                 "command": "overlord_file_attribute_manager", "args": { "mode": "toggle", "attribute": "writable" } },
+	{ "caption": "OVR: Toggle Always on Top",            "command": "overlord_toggle_always_on_top" },
 ]
