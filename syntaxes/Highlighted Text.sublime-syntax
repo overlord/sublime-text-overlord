@@ -212,6 +212,24 @@ contexts:
 
   # ------------------------------
   dates:
+    # datetime: 30-NOV-26 12.07.54.843607 AM
+    - match: >-
+        (?ix)
+        \b
+        ( \d{2} \- [a-z]{3} \- \d{2} )
+        (?:
+        ( {{space}} )
+        ( \d{2} \. \d{2} (?: \. \d{2} )? (?: \. \d+ )? )
+        (?: {{space}} ( PM | AM ) )?
+        )?
+        \b
+      captures:
+        0: markup.quote.plaintext
+        1: string.quoted.plaintext
+        2: punctuation.plaintext
+        3: string.regexp.plaintext
+        4: punctuation.plaintext
+
     # iso datetime: 2021-10-06(T| )17:26:54.9189121Z
     - match: >-
         (?ix)

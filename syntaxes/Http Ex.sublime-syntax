@@ -75,21 +75,45 @@ contexts:
       push: request_line
 
     # 6. Вставка тела из внешнего файла (< ./file.json)
-    - match: '^(<)\s*(.+)$'
+    - match: '^(<)\s+(.+)$'
       captures:
         1: keyword.operator.import.http
         2: string.unquoted.path.http
 
     # 7. HTTP-заголовки (Content-Type: application/json)
-    - match: '^([A-Za-z0-9-]+)(:)\s*'
+    - match: '^([A-Za-z0-9_-]+)(:)\s*'
       captures:
         1: meta.mapping.key.http string.unquoted.key.http
         2: punctuation.separator.key-value.http
       push: header_value
 
-    # 8. Встроенный JSON для тела запроса (если начинается с { или [)
+    # 8. Встроенный JSON для body
     - match: '^(?=\s*[\{\[])'
       push: scope:source.json
+      with_prototype:
+        - match: '^(?=###)'
+          pop: true
+        - include: template-var
+
+    # 9. Встроенный XML для body
+    - match: '^(?=\s*\<)'
+      push: scope:text.xml
+      with_prototype:
+        - match: '^(?=###)'
+          pop: true
+        - include: template-var
+
+    # 10. Встроенный GraphQL для body
+    - match: '^(?=\s*(mutation|query)\s)'
+      push: scope:source.graphql
+      with_prototype:
+        - match: '^(?=###)'
+          pop: true
+        - include: template-var
+
+    # 11. вызов curl
+    - match: '^(?=(curl)\s)'
+      push: scope:source.shell.bash
       with_prototype:
         - match: '^(?=###)'
           pop: true
